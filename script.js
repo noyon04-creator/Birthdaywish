@@ -1,7 +1,7 @@
 // ===== EASY SETTINGS (ekhane nijeder info bosao) =====
 const GF_NAME = "My Love"; // O'r naam ba nickname ekhane likho
 const TARGET_DATE_ISO = "2027-01-01T00:00:00+06:00"; // Jan 1, 2027 Bangladesh time
-const TEST_MODE = true; // true korle ekhon-i 3ta slide test korte parbe!
+const TEST_MODE = false; // true korle ekhon-i 3ta slide test korte parbe!
 // ======================================================
 
 document.getElementById("gf-name").textContent = GF_NAME;
