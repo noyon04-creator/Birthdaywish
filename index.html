@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>For You ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- In-app Midnight Notification Banner -->
+  <div id="midnight-toast" class="toast hidden">
+    🎉 It's 12:00 AM! Happy Birthday & Happy New Year 2027, Love!
+  </div>
+
+  <!-- SCREEN 0: Countdown Lock -->
+  <main id="countdown-screen" class="screen active">
+    <div class="stars"></div>
+    <div class="card glass">
+      <p class="badge">3 Years Together • 2027</p>
+      <h1 class="title">Something Special Is Waiting For You</h1>
+      <p class="subtitle">
+        Ei surprise-ta unlock hobe thik <strong>1st January, 12:00 AM</strong>-e.<br />
+        New Year ar tomar birthday-er prothom muhurte!
+      </p>
+
+      <div class="timer-grid" aria-label="Countdown timer">
+        <div class="time-box">
+          <span id="days">00</span>
+          <small>Days</small>
+        </div>
+        <div class="time-box">
+          <span id="hours">00</span>
+          <small>Hours</small>
+        </div>
+        <div class="time-box">
+          <span id="minutes">00</span>
+          <small>Mins</small>
+        </div>
+        <div class="time-box">
+          <span id="seconds">00</span>
+          <small>Secs</small>
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button id="notify-btn" class="btn btn-primary">
+          🔔 Enable 12 AM Alert
+        </button>
+        <button id="reminder-btn" class="btn btn-secondary">
+          📅 Save Phone Reminder
+        </button>
+      </div>
+      <p id="notify-status" class="hint-text"></p>
+    </div>
+  </main>
+
+  <!-- SCREEN 1–3: 3-Part Slide Surprise -->
+  <main id="surprise-screen" class="screen hidden">
+    <div class="stars"></div>
+
+    <div class="slide-shell">
+      <!-- Top Progress Dots -->
+      <div class="progress-wrap" aria-label="Slide progress">
+        <span class="dot active" data-dot="0"></span>
+        <span class="dot" data-dot="1"></span>
+        <span class="dot" data-dot="2"></span>
+      </div>
+      <p id="step-label" class="step-label">Part 1 of 3</p>
+
+      <!-- SLIDE 1: Hero + Virtual Cake -->
+      <section class="slide card glass active" data-slide="0">
+        <p class="badge">Happy New Year 2027 • 3 Years</p>
+        <h1 class="hero-title">Happy Birthday,<br /><span id="gf-name">My Love</span>!</h1>
+        <p class="section-sub">
+          Amader 3 bochorer jonno 3ta mombati. Age mone mone wish koro, tarpor niche tap koro!
+        </p>
+
+        <div class="cake-wrap" aria-label="Birthday cake with 3 candles">
+          <div class="candles">
+            <div class="candle">
+              <div class="flame" data-candle="1"></div>
+              <div class="smoke hidden"></div>
+            </div>
+            <div class="candle">
+              <div class="flame" data-candle="2"></div>
+              <div class="smoke hidden"></div>
+            </div>
+            <div class="candle">
+              <div class="flame" data-candle="3"></div>
+              <div class="smoke hidden"></div>
+            </div>
+          </div>
+          <div class="cake-top"></div>
+          <div class="cake-body"></div>
+          <div class="cake-plate"></div>
+        </div>
+
+        <button id="blow-btn" class="btn btn-primary">
+          🌬️ Tap to Blow Candles
+        </button>
+        <p id="wish-msg" class="wish-msg hidden">
+          Wish granted! May all your dreams come true in 2027. ❤️
+        </p>
+
+        <div class="nav-row">
+          <button id="next-to-2" class="btn btn-secondary next-btn hidden">
+            Next Surprise →
+          </button>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: Scratch Card -->
+      <section class="slide card glass" data-slide="1">
+        <p class="badge">Secret Gift</p>
+        <h2 class="section-title">Your Scratch Card 🎁</h2>
+        <p class="section-sub">
+          Angul diye card-ta ghoshe (scratch kore) dekho ki ache!
+        </p>
+
+        <div class="scratch-container">
+          <div class="scratch-secret">
+            <span class="secret-tag">Special Coupon</span>
+            <h3 id="secret-title">1 Romantic Surprise Date</h3>
+            <p id="secret-text">
+              Je din tumi chabe, thik shei din — tomar sobcheye fav khabar, ghora ar puro time sudhu tomar!
+            </p>
+          </div>
+          <canvas id="scratch-canvas"></canvas>
+        </div>
+
+        <button id="reveal-btn" class="btn-link">
+          Scratch korte kosto hocche? Tap to reveal
+        </button>
+
+        <div class="nav-row split">
+          <button class="btn btn-ghost prev-btn" data-go="0">← Back</button>
+          <button id="next-to-3" class="btn btn-primary next-btn" data-go="2">
+            Read Letter →
+          </button>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Romantic Letter -->
+      <section class="slide card glass" data-slide="2">
+        <p class="badge">From My Heart</p>
+        <h2 class="section-title">A Note For You 💌</h2>
+
+        <p id="letter-body" class="letter-text">
+          Last 3 bochorer protiti hasi, oviman, choto choto golpo amar kache ek ekta memory hoye thakbe.
+          Proti bochor 1st January sobai sudhu New Year celebrate kore — kintu amar kache ei din-ta aro special karon ei din-ei tumi esechile.
+          Notun bochore amar ekta-i chaoa: tomar pashe thaka ar tomake shobshomoy hashi khushi dekha.
+        </p>
+        <p class="signature">— Always Yours</p>
+
+        <div class="nav-row split">
+          <button class="btn btn-ghost prev-btn" data-go="1">← Back</button>
+          <button id="more-confetti-btn" class="btn btn-primary">
+            🎊 Celebrate
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
